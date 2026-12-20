@@ -5,6 +5,7 @@ const connectDB = require('./config/db');
 const userRoutes = require('./routes/userRoutes');
 const memberCardRoutes = require('./routes/memberCardRoutes');
 const eventRoutes = require('./routes/eventRoutes');
+const workshopRoutes = require('./routes/workshopRoutes');
 
 dotenv.config();
 
@@ -23,6 +24,7 @@ app.get('/', (req, res) => {
 app.use('/api/users', userRoutes);
 app.use('/api/member-cards', memberCardRoutes);
 app.use('/api/events', eventRoutes);
+app.use('/api/workshops', workshopRoutes);
 
 const PORT = process.env.PORT || 5000;
 

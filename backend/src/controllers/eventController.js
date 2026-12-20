@@ -82,4 +82,82 @@ const deleteEvent = async (req, res) => {
   }
 };
 
-module.exports = { getEvents, getEventById, createEvent, updateEvent, deleteEvent };
+// Deux ObjectId identiques ne sont pas égaux avec === : on compare avec equals()
+const isRegistered = (event, userId) => event.participants.some((id) => id.equals(userId));
+
+// POST /api/events/:id/register : membre connecté
+const registerToEvent = async (req, res) => {
+  try {
+    const event = await Event.findById(req.params.id);
+    if (!event) {
+      return res.status(404).json({ message: 'Événement introuvable' });
+    }
+    if (isRegistered(event, req.user._id)) {
+      return res.status(409).json({ message: 'Vous êtes déjà inscrit' });
+    }
+    if (event.participants.length >= event.capacity) {
+      return res.status(400).json({ message: 'Événement complet' });
+    }
+
+    event.participants.push(req.user._id); // l'utilisateur vient de req.user, pas du corps
+    await event.save();
+    res.status(200).json({ message: 'Inscription confirmée', participantsCount: event.participants.length });
+  } catch (error) {
+    sendError(res, error);
+  }
+};
+
+// DELETE /api/events/:id/register : membre connecté
+const unregisterFromEvent = async (req, res) => {
+  try {
+    const event = await Event.findById(req.params.id);
+    if (!event) {
+      return res.status(404).json({ message: 'Événement introuvable' });
+    }
+    if (!isRegistered(event, req.user._id)) {
+      return res.status(400).json({ message: "Vous n'êtes pas inscrit" });
+    }
+
+    event.participants = event.participants.filter((id) => !id.equals(req.user._id));
+    await event.save();
+    res.status(200).json({ message: 'Désinscription effectuée', participantsCount: event.participants.length });
+  } catch (error) {
+    sendError(res, error);
+  }
+};
+
+// GET /api/events/my-events : membre connecté
+const getMyEvents = async (req, res) => {
+  try {
+    // MongoDB cherche l'id dans le tableau participants
+    const events = await Event.find({ participants: req.user._id }).sort({ date: 1 });
+    res.status(200).json(events.map(toPublic));
+  } catch (error) {
+    sendError(res, error);
+  }
+};
+
+// GET /api/events/:id/participants : admin
+const getParticipants = async (req, res) => {
+  try {
+    const event = await Event.findById(req.params.id).populate('participants', 'name email');
+    if (!event) {
+      return res.status(404).json({ message: 'Événement introuvable' });
+    }
+    res.status(200).json(event.participants);
+  } catch (error) {
+    sendError(res, error);
+  }
+};
+
+module.exports = {
+  getEvents,
+  getEventById,
+  createEvent,
+  updateEvent,
+  deleteEvent,
+  registerToEvent,
+  unregisterFromEvent,
+  getMyEvents,
+  getParticipants,
+};

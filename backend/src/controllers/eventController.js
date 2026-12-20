@@ -1,5 +1,6 @@
 const Event = require('../models/eventModel');
 const Workshop = require('../models/workshopModel');
+const Review = require('../models/reviewModel');
 const sendError = require('../utils/sendError');
 
 // Format public : on remplace la liste des participants par leur nombre
@@ -77,8 +78,9 @@ const deleteEvent = async (req, res) => {
     if (!event) {
       return res.status(404).json({ message: 'Événement introuvable' });
     }
-    // Suppression en cascade : les ateliers de cet événement n'ont plus de parent
+    // Suppression en cascade : ateliers et avis de cet événement n'ont plus de parent
     await Workshop.deleteMany({ event: event._id });
+    await Review.deleteMany({ event: event._id });
     res.status(200).json({ message: 'Événement supprimé' });
   } catch (error) {
     sendError(res, error);

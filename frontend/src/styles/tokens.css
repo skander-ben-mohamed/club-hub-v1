@@ -1,0 +1,23 @@
+/* Design tokens : palette papier / encre / rouge tampon, et polices système */
+:root {
+  --color-bg: #f3ead8;
+  --color-surface: #fffaf0;
+  --color-paper-shadow: #e8dcc4;
+  --color-ink: #1b1a17;
+  --color-muted: #665f53;
+  --color-accent: #d6381f;
+  --color-accent-dark: #a62619;
+  --color-accent-ink: #fffaf0;
+  --color-line: #b9ad98;
+
+  --font-display: Georgia, 'Times New Roman', serif;
+  --font-body: Arial, Helvetica, sans-serif;
+
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 1rem;
+  --space-4: 1.5rem;
+  --space-5: 2.5rem;
+
+  --radius: 0.45rem;
+}

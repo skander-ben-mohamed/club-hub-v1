@@ -168,9 +168,6 @@ L'application est servie sur `http://localhost:5173`.
 | S8 | `authSlice` (`loginSuccess`, `logout`), intercepteurs Axios lisant `store.getState()`, `ProtectedRoute` avec `Navigate`, sauvegarde de la session par `store.subscribe` |
 | S9 | Variable `VITE_API_URL`, réécritures Vercel (`vercel.json`), CORS configuré par `CLIENT_URL` |
 
-## Captures d'écran
-
-_À ajouter dans un dossier `docs/screenshots/` puis à référencer ici : accueil, liste des événements, détail avec avis, connexion, profil, espace administrateur, thème sombre._
 
 ## Limites connues
 
@@ -190,5 +187,4 @@ _À ajouter dans un dossier `docs/screenshots/` puis à référencer ici : accue
 Le service gratuit de Render s'endort après quelques minutes d'inactivité : la première requête peut prendre environ 30 secondes.
 
 ## Auteur
-
-_Nom de l'étudiant_
+Skander Ben Mohamed 

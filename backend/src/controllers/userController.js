@@ -1,6 +1,7 @@
 const bcrypt = require('bcryptjs');
 const jwt = require('jsonwebtoken');
 const User = require('../models/userModel');
+const MemberCard = require('../models/memberCardModel');
 
 // POST /api/users/register : public
 const register = async (req, res) => {
@@ -25,6 +26,12 @@ const register = async (req, res) => {
 
     // Le rôle n'est pas lu dans req.body : un client ne peut pas se déclarer admin
     const user = await User.create({ name, email, password: hashedPassword });
+
+    // Chaque nouveau membre reçoit sa carte (numéro construit avec la fin de son _id)
+    await MemberCard.create({
+      user: user._id,
+      cardNumber: `CH-${user._id.toString().slice(-6).toUpperCase()}`,
+    });
 
     res.status(201).json({
       message: 'Inscription réussie',

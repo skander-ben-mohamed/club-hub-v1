@@ -6,17 +6,117 @@
 
 body {
   margin: 0;
-  min-height: 100vh;
   color: var(--color-ink);
   background-color: var(--color-bg);
   font-family: var(--font-body);
-  line-height: 1.45;
+  line-height: 1.5;
+}
+
+/* Le pied de page reste en bas de l'écran même quand la page est courte */
+#root {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
 }
 
 h1,
 h2,
 h3 {
   font-family: var(--font-display);
+  line-height: 1.2;
+}
+
+h1 {
+  font-size: clamp(2rem, 5vw, 2.8rem);
+  margin: 0 0 var(--space-3);
+}
+
+h2 {
+  font-size: 1.5rem;
+  margin: var(--space-5) 0 var(--space-3);
+}
+
+a {
+  color: var(--color-accent-dark);
+  text-underline-offset: 0.2em;
+}
+
+a:hover {
+  color: var(--color-accent);
+}
+
+button {
+  font-family: inherit;
+}
+
+/* Focus visible au clavier (accessibilité) */
+:focus-visible {
+  outline: 3px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+::selection {
+  background: var(--color-accent);
+  color: var(--color-accent-ink);
+}
+
+/* Champs de formulaire : un seul style pour toute l'application */
+input,
+select,
+textarea {
+  font-family: inherit;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  border-color: var(--color-accent);
+  outline: 2px solid var(--color-accent);
+  outline-offset: 0;
+}
+
+label {
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+/* Bouton principal : même apparence partout (formulaires, inscription, accueil, billets) */
+.auth__form button,
+.reviews__form button,
+.details__action,
+.admin-form__buttons button,
+.ticket__actions a,
+.page > section:has(> h1 + p + a:last-child) > a {
+  display: inline-block;
+  padding: 0.6rem 1.25rem;
+  border: none;
+  border-radius: var(--radius);
+  background-color: var(--color-accent);
+  color: var(--color-accent-ink);
+  font-size: 1rem;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  box-shadow: 0 3px 0 var(--color-accent-dark);
+  transition: transform 150ms ease, box-shadow 150ms ease;
+}
+
+.auth__form button:hover:not(:disabled),
+.reviews__form button:hover,
+.details__action:hover,
+.admin-form__buttons button:hover,
+.ticket__actions a:hover,
+.page > section:has(> h1 + p + a:last-child) > a:hover {
+  color: var(--color-accent-ink);
+  transform: translateY(-2px);
+  box-shadow: 0 5px 0 var(--color-accent-dark);
+}
+
+.auth__form button:active,
+.details__action:active,
+.admin-form__buttons button:active {
+  transform: translateY(1px);
+  box-shadow: 0 1px 0 var(--color-accent-dark);
 }
 
 /* Messages d'état (chargement, erreur, vide) */
@@ -28,6 +128,7 @@ h3 {
 
 .state--error {
   color: var(--color-accent-dark);
+  font-weight: 700;
 }
 
 .link-back {
@@ -38,4 +139,62 @@ h3 {
   font-size: 1rem;
   cursor: pointer;
   text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.link-back:hover {
+  color: var(--color-accent);
+}
+
+/* Accueil et page 404 : un grand billet centré */
+.page > section:has(> h1 + p + a:last-child) {
+  position: relative;
+  max-width: 40rem;
+  margin: var(--space-5) auto 0;
+  padding: var(--space-6) var(--space-4);
+  overflow: hidden;
+  text-align: center;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius);
+  background-color: var(--color-surface);
+  box-shadow: 0.6rem 0.6rem 0 var(--color-paper-shadow);
+}
+
+.page > section:has(> h1 + p + a:last-child) > h1 {
+  font-size: clamp(2.2rem, 7vw, 3.6rem);
+}
+
+.page > section:has(> h1 + p + a:last-child) > p {
+  margin: 0 auto var(--space-4);
+  max-width: 28rem;
+  font-size: 1.15rem;
+  color: var(--color-muted);
+}
+
+/* Encoches de billet sur les côtés */
+.page > section:has(> h1 + p + a:last-child)::before,
+.page > section:has(> h1 + p + a:last-child)::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  width: 1.5rem;
+  height: 1.5rem;
+  border: 1px solid var(--color-line);
+  border-radius: 50%;
+  background-color: var(--color-bg);
+  transform: translateY(-50%);
+}
+
+.page > section:has(> h1 + p + a:last-child)::before {
+  left: -0.75rem;
+}
+
+.page > section:has(> h1 + p + a:last-child)::after {
+  right: -0.75rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
 }

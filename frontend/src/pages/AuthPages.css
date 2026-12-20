@@ -1,6 +1,16 @@
+/* Formulaires de connexion et d'inscription : une carte centrée comme un billet */
 .auth {
-  max-width: 24rem;
-  margin: 0 auto;
+  max-width: 26rem;
+  margin: var(--space-5) auto 0;
+  padding: var(--space-5) var(--space-4);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius);
+  background-color: var(--color-surface);
+  box-shadow: 0.5rem 0.5rem 0 var(--color-paper-shadow);
+}
+
+.auth h1 {
+  margin-bottom: var(--space-4);
 }
 
 .auth__form {
@@ -10,27 +20,30 @@
 }
 
 .auth__form input {
+  min-height: 2.6rem;
   padding: var(--space-2) var(--space-3);
   border: 1px solid var(--color-line);
   border-radius: var(--radius);
-  background-color: var(--color-surface);
+  background-color: var(--color-bg);
   color: var(--color-ink);
   font-size: 1rem;
 }
 
-.auth__form button,
-.btn {
-  margin-top: var(--space-3);
-  padding: var(--space-2) var(--space-4);
-  border: none;
-  border-radius: var(--radius);
-  background-color: var(--color-accent);
-  color: var(--color-accent-ink);
-  font-size: 1rem;
-  cursor: pointer;
+.auth__form label:not(:first-child) {
+  margin-top: var(--space-2);
+}
+
+.auth__form button {
+  margin-top: var(--space-4);
 }
 
 .auth__form button:disabled {
   opacity: 0.6;
   cursor: not-allowed;
+}
+
+.auth > p {
+  margin: var(--space-4) 0 0;
+  text-align: center;
+  color: var(--color-muted);
 }

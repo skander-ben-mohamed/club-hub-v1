@@ -24,8 +24,12 @@
   display: flex;
   flex-direction: column;
   gap: var(--space-2);
-  max-width: 30rem;
+  max-width: 32rem;
   margin-bottom: var(--space-5);
+  padding: var(--space-4);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius);
+  background-color: var(--color-surface);
 }
 
 .admin-form input,
@@ -35,7 +39,7 @@
   padding: var(--space-2) var(--space-3);
   border: 1px solid var(--color-line);
   border-radius: var(--radius);
-  background-color: var(--color-surface);
+  background-color: var(--color-bg);
   color: var(--color-ink);
   font-family: inherit;
   font-size: 1rem;
@@ -51,19 +55,10 @@
   margin-top: var(--space-2);
 }
 
-.admin-form__buttons button {
-  padding: var(--space-2) var(--space-4);
-  border: none;
-  border-radius: var(--radius);
-  background-color: var(--color-accent);
-  color: var(--color-accent-ink);
-  font-size: 1rem;
-  cursor: pointer;
-}
-
 .admin-form__buttons .admin-secondary {
   background-color: var(--color-line);
   color: var(--color-ink);
+  box-shadow: 0 3px 0 var(--color-muted);
 }
 
 .admin-list {

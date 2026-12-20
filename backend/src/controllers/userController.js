@@ -68,4 +68,20 @@ const login = async (req, res) => {
   }
 };
 
-module.exports = { register, login };
+// GET /api/users/profile : membre connecté
+const getProfile = async (req, res) => {
+  // req.user a été rempli par le middleware protect (sans mot de passe)
+  res.status(200).json({ user: req.user });
+};
+
+// GET /api/users : admin seulement
+const getUsers = async (req, res) => {
+  try {
+    const users = await User.find().select('-password').sort({ createdAt: -1 });
+    res.status(200).json(users);
+  } catch (error) {
+    res.status(500).json({ message: error.message });
+  }
+};
+
+module.exports = { register, login, getProfile, getUsers };

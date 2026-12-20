@@ -2,6 +2,9 @@ const bcrypt = require('bcryptjs');
 const jwt = require('jsonwebtoken');
 const User = require('../models/userModel');
 const MemberCard = require('../models/memberCardModel');
+const Event = require('../models/eventModel');
+const Review = require('../models/reviewModel');
+const sendError = require('../utils/sendError');
 
 // POST /api/users/register : public
 const register = async (req, res) => {
@@ -91,4 +94,48 @@ const getUsers = async (req, res) => {
   }
 };
 
-module.exports = { register, login, getProfile, getUsers };
+// PUT /api/users/profile : membre connecté (seul le nom est modifiable)
+const updateProfile = async (req, res) => {
+  try {
+    const { name } = req.body;
+    if (!name || !name.trim()) {
+      return res.status(400).json({ message: 'name est obligatoire' });
+    }
+
+    // L'id vient du token : on ne peut modifier que son propre profil
+    const user = await User.findByIdAndUpdate(
+      req.user._id,
+      { name },
+      { returnDocument: 'after', runValidators: true }
+    ).select('-password');
+
+    res.status(200).json({ user });
+  } catch (error) {
+    sendError(res, error);
+  }
+};
+
+// DELETE /api/users/:id : admin seulement
+const deleteUser = async (req, res) => {
+  try {
+    const user = await User.findById(req.params.id);
+    if (!user) {
+      return res.status(404).json({ message: 'Utilisateur introuvable' });
+    }
+    if (user.role === 'admin') {
+      return res.status(403).json({ message: 'Impossible de supprimer un administrateur' });
+    }
+
+    // Nettoyage des données liées avant de supprimer l'utilisateur
+    await MemberCard.deleteOne({ user: user._id });
+    await Review.deleteMany({ author: user._id });
+    await Event.updateMany({ participants: user._id }, { $pull: { participants: user._id } });
+    await user.deleteOne();
+
+    res.status(200).json({ message: 'Utilisateur supprimé' });
+  } catch (error) {
+    sendError(res, error);
+  }
+};
+
+module.exports = { register, login, getProfile, updateProfile, getUsers, deleteUser };

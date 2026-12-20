@@ -1,8 +1,18 @@
+import { Route, Routes } from 'react-router-dom'
+import RootLayout from './layouts/RootLayout.jsx'
+import HomePage from './pages/HomePage.jsx'
+import EventsPage from './pages/EventsPage.jsx'
+import NotFoundPage from './pages/NotFoundPage.jsx'
+
 export default function App() {
   return (
-    <main>
-      <h1>Club Hub</h1>
-      <p>Le frontend est en place.</p>
-    </main>
+    <Routes>
+      {/* Route parente sans path : le layout entoure toutes les pages enfants */}
+      <Route element={<RootLayout />}>
+        <Route index element={<HomePage />} />
+        <Route path="events" element={<EventsPage />} />
+        <Route path="*" element={<NotFoundPage />} />
+      </Route>
+    </Routes>
   )
 }

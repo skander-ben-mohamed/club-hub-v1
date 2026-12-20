@@ -18,3 +18,24 @@ h2,
 h3 {
   font-family: var(--font-display);
 }
+
+/* Messages d'état (chargement, erreur, vide) */
+.state {
+  padding: var(--space-4);
+  text-align: center;
+  color: var(--color-muted);
+}
+
+.state--error {
+  color: var(--color-accent-dark);
+}
+
+.link-back {
+  padding: 0;
+  border: none;
+  background: none;
+  color: var(--color-accent-dark);
+  font-size: 1rem;
+  cursor: pointer;
+  text-decoration: underline;
+}

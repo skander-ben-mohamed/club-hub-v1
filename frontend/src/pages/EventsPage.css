@@ -1,0 +1,5 @@
+.events-list {
+  display: grid;
+  gap: var(--space-5);
+  margin-top: var(--space-4);
+}

@@ -1,0 +1,16 @@
+.details__meta {
+  color: var(--color-muted);
+}
+
+.details__workshops {
+  padding: 0;
+  list-style: none;
+}
+
+.details__workshops li {
+  margin-bottom: var(--space-3);
+  padding: var(--space-3);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius);
+  background-color: var(--color-surface);
+}

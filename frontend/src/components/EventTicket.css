@@ -1,0 +1,67 @@
+.ticket {
+  display: grid;
+  grid-template-columns: 1fr 10rem;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius);
+  background-color: var(--color-surface);
+  box-shadow: 0.4rem 0.4rem 0 var(--color-paper-shadow);
+}
+
+.ticket__main {
+  padding: var(--space-4);
+}
+
+.ticket__category {
+  margin: 0;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-accent-dark);
+}
+
+.ticket__title {
+  margin: var(--space-2) 0;
+  font-size: 1.5rem;
+}
+
+.ticket__place {
+  margin: 0 0 var(--space-3);
+  color: var(--color-muted);
+}
+
+/* La souche du billet est séparée par une ligne pointillée (perforation) */
+.ticket__stub {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-3);
+  border-left: 2px dashed var(--color-line);
+  text-align: center;
+}
+
+.ticket__day {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.ticket__seats {
+  margin: var(--space-2) 0 0;
+  font-size: 0.85rem;
+  color: var(--color-muted);
+}
+
+@media (max-width: 30rem) {
+  .ticket {
+    grid-template-columns: 1fr;
+  }
+
+  .ticket__stub {
+    border-left: none;
+    border-top: 2px dashed var(--color-line);
+  }
+}

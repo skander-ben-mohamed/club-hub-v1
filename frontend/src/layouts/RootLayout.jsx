@@ -29,6 +29,7 @@ export default function RootLayout() {
           <NavLink to="/events">Événements</NavLink>
           {user ? (
             <>
+              {user.role === 'admin' && <NavLink to="/admin">Admin</NavLink>}
               <NavLink to="/profile">{user.name}</NavLink>
               <button className="navbar__logout" onClick={handleLogout}>
                 Déconnexion

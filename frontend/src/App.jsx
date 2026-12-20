@@ -6,6 +6,7 @@ import EventDetailsPage from './pages/EventDetailsPage.jsx'
 import LoginPage from './pages/LoginPage.jsx'
 import RegisterPage from './pages/RegisterPage.jsx'
 import ProfilePage from './pages/ProfilePage.jsx'
+import AdminPage from './pages/AdminPage.jsx'
 import ProtectedRoute from './components/ProtectedRoute.jsx'
 import NotFoundPage from './pages/NotFoundPage.jsx'
 
@@ -24,6 +25,14 @@ export default function App() {
           element={
             <ProtectedRoute>
               <ProfilePage />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="admin"
+          element={
+            <ProtectedRoute adminOnly>
+              <AdminPage />
             </ProtectedRoute>
           }
         />

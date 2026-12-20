@@ -1,7 +1,18 @@
-import { NavLink, Outlet } from 'react-router-dom'
+import { NavLink, Outlet, useNavigate } from 'react-router-dom'
+import { useDispatch, useSelector } from 'react-redux'
+import { logout } from '../redux/authSlice.js'
 import './RootLayout.css'
 
 export default function RootLayout() {
+  const user = useSelector((state) => state.auth.user)
+  const dispatch = useDispatch()
+  const navigate = useNavigate()
+
+  const handleLogout = () => {
+    dispatch(logout())
+    navigate('/login')
+  }
+
   return (
     <>
       <header className="navbar">
@@ -14,6 +25,19 @@ export default function RootLayout() {
             Accueil
           </NavLink>
           <NavLink to="/events">Événements</NavLink>
+          {user ? (
+            <>
+              <NavLink to="/profile">{user.name}</NavLink>
+              <button className="navbar__logout" onClick={handleLogout}>
+                Déconnexion
+              </button>
+            </>
+          ) : (
+            <>
+              <NavLink to="/login">Connexion</NavLink>
+              <NavLink to="/register">Inscription</NavLink>
+            </>
+          )}
         </nav>
       </header>
 

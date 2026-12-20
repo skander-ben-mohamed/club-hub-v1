@@ -1,0 +1,35 @@
+.auth {
+  max-width: 24rem;
+  margin: 0 auto;
+}
+
+.auth__form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.auth__form input {
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius);
+  background-color: var(--color-surface);
+  font-size: 1rem;
+}
+
+.auth__form button,
+.btn {
+  margin-top: var(--space-3);
+  padding: var(--space-2) var(--space-4);
+  border: none;
+  border-radius: var(--radius);
+  background-color: var(--color-accent);
+  color: var(--color-accent-ink);
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+.auth__form button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}

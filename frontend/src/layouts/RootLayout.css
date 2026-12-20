@@ -46,3 +46,16 @@
   color: var(--color-muted);
   border-top: 1px solid var(--color-line);
 }
+
+.navbar__logout {
+  padding: 0;
+  border: none;
+  background: none;
+  color: var(--color-muted);
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+.navbar__logout:hover {
+  color: var(--color-accent-dark);
+}

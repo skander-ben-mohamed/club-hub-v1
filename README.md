@@ -8,8 +8,8 @@ Projet MERN (MongoDB, Express, React, Node.js) réalisé pour le cours MERN Stac
 
 | Élément | URL |
 | --- | --- |
-| Application (Vercel) | _à renseigner après le déploiement_ |
-| API (Render) | _à renseigner après le déploiement_ |
+| Application (Vercel) | _https://club-hub-pi-five.vercel.app |
+| API (Render) | https://club-hub-api-keuv.onrender.com |
 
 ## Technologies
 

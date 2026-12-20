@@ -2,6 +2,7 @@ const express = require('express');
 const cors = require('cors');
 const dotenv = require('dotenv');
 const connectDB = require('./config/db');
+const userRoutes = require('./routes/userRoutes');
 
 dotenv.config();
 
@@ -15,6 +16,9 @@ app.use(express.json());
 app.get('/', (req, res) => {
   res.status(200).json({ message: 'API Club Hub opérationnelle' });
 });
+
+// Routes de l'API
+app.use('/api/users', userRoutes);
 
 const PORT = process.env.PORT || 5000;
 

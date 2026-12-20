@@ -1,12 +1,14 @@
 import { NavLink, Outlet, useNavigate } from 'react-router-dom'
 import { useDispatch, useSelector } from 'react-redux'
 import { logout } from '../redux/authSlice.js'
+import { useTheme } from '../context/ThemeContext.jsx'
 import './RootLayout.css'
 
 export default function RootLayout() {
   const user = useSelector((state) => state.auth.user)
   const dispatch = useDispatch()
   const navigate = useNavigate()
+  const { theme, toggleTheme } = useTheme()
 
   const handleLogout = () => {
     dispatch(logout())
@@ -38,6 +40,9 @@ export default function RootLayout() {
               <NavLink to="/register">Inscription</NavLink>
             </>
           )}
+          <button className="navbar__logout" onClick={toggleTheme}>
+            {theme === 'light' ? 'Mode sombre' : 'Mode clair'}
+          </button>
         </nav>
       </header>
 

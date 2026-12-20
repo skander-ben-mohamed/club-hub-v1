@@ -65,3 +65,24 @@
     border-top: 2px dashed var(--color-line);
   }
 }
+
+.ticket__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  align-items: center;
+}
+
+.ticket__favorite {
+  padding: 0;
+  border: none;
+  background: none;
+  color: var(--color-muted);
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+.ticket__favorite[aria-pressed='true'] {
+  color: var(--color-accent-dark);
+  font-weight: 700;
+}

@@ -11,7 +11,7 @@ const CATEGORY_LABELS = {
 }
 
 // Le composant reçoit l'événement dans ses props et ne fait aucun appel API
-export default function EventTicket({ event }) {
+export default function EventTicket({ event, isFavorite, onToggleFavorite }) {
   const date = new Date(event.date)
   const day = date.toLocaleDateString('fr-FR', { day: '2-digit', month: 'short' })
   const time = date.toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' })
@@ -24,7 +24,12 @@ export default function EventTicket({ event }) {
         <p className="ticket__place">
           {event.location} · {time}
         </p>
-        <Link to={`/events/${event._id}`}>Voir le détail</Link>
+        <div className="ticket__actions">
+          <Link to={`/events/${event._id}`}>Voir le détail</Link>
+          <button className="ticket__favorite" onClick={onToggleFavorite} aria-pressed={isFavorite}>
+            {isFavorite ? '★ Favori' : '☆ Ajouter aux favoris'}
+          </button>
+        </div>
       </div>
       <div className="ticket__stub">
         <p className="ticket__day">{day}</p>

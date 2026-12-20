@@ -21,3 +21,16 @@
 
   --radius: 0.45rem;
 }
+
+/* Thème sombre : mêmes noms de variables, autres valeurs */
+:root[data-theme='dark'] {
+  --color-bg: #1b1a17;
+  --color-surface: #28251f;
+  --color-paper-shadow: #383329;
+  --color-ink: #f3ead8;
+  --color-muted: #c0b6a5;
+  --color-accent: #ff7056;
+  --color-accent-dark: #ff8c73;
+  --color-accent-ink: #1b1a17;
+  --color-line: #6d6253;
+}
